@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>hello ashley...</title>
+  <style>
+    :root{
+      --deep:#3b0000;
+      --mid:#7a0000;
+      --hot:#b30000;
+      --bright:#ff2b2b;
+      --soft:#ffd6d6;
+      --paper:#fff0f0;
+      --ink:#2b0000;
+
+      --borderLight:#ffffff;
+      --borderDark:#5a0000;
+    }
+
+    html, body{
+      height:100%;
+      margin:0;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      color: var(--paper);
+      background: #5a0000;
+    }
+
+    /* Very early-2000s “tiled” vibe */
+    body::before{
+      content:"";
+      position: fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 12px 12px, rgba(255,255,255,.08) 2px, transparent 3px),
+        radial-gradient(circle at 2px 2px, rgba(0,0,0,.12) 2px, transparent 3px),
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.35));
+      background-size: 24px 24px, 24px 24px, 100% 100%;
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    /* Center the “site” like classic fixed-width pages */
+    .page{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding: 26px 14px 40px;
+    }
+
+    .site{
+      width: 780px;
+      max-width: 96vw;
+      border: 6px ridge #ff7a7a;
+      background: linear-gradient(#8a0000, #3a0000);
+      box-shadow: 0 14px 0 rgba(0,0,0,.35);
+    }
+
+    .topbar{
+      background: linear-gradient(#ff3b3b, #a80000);
+      border-bottom: 4px groove #ffd1d1;
+      padding: 10px 12px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .tag{
+      background: #ffe5e5;
+      color: #2b0000;
+      border: 2px outset #fff;
+      padding: 4px 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .marqueeBox{
+      flex:1;
+      background:#2b0000;
+      border: 2px inset #ffb3b3;
+      padding: 6px 8px;
+      overflow:hidden;
+      font-size: 12px;
+      color: #ffd6d6;
+    }
+
+    .marqueeText{
+      display:inline-block;
+      white-space:nowrap;
+      animation: scroll 11s linear infinite;
+    }
+    @keyframes scroll{
+      from{ transform: translateX(100%); }
+      to{ transform: translateX(-100%); }
+    }
+
+    .status{
+      background:#2b0000;
+      border: 2px inset #ffb3b3;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing:.4px;
+      text-transform: uppercase;
+    }
+
+    /* Old-school table layout */
+    .table{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .side, .main{
+      border: 4px groove #ff9a9a;
+      background: rgba(255,255,255,.08);
+    }
+
+    .side{
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .side h3{
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color:#ffe5e5;
+      background: rgba(0,0,0,.25);
+      border: 2px inset rgba(255,255,255,.20);
+      padding: 6px 8px;
+    }
+
+    .side .box{
+      background: rgba(0,0,0,.25);
+      border: 2px inset rgba(255,255,255,.20);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .counter{
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      background:#000;
+      color:#00ff66;
+      padding: 2px 6px;
+      border: 2px inset #666;
+    }
+
+    .main{
+      padding: 14px;
+      position: relative;
+    }
+
+    /* Big, obvious headline like old pages */
+    .headline{
+      margin: 0 0 10px;
+      font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing:.2px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.35);
+    }
+
+    .sub{
+      margin: 0 0 12px;
+      color:#ffd6d6;
+      font-size: 13px;
+    }
+
+    /* Message panel should pop */
+    .panel{
+      background: linear-gradient(#fff5f5, #ffd1d1);
+      color: var(--ink);
+      border: 4px outset #fff;
+      padding: 18px;
+      box-shadow: 6px 6px 0 rgba(0,0,0,.25);
+      min-height: 180px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .message{
+      margin:0;
+      font-size: 26px;
+      font-weight: 900;
+      color:#3b0000;
+      text-align:center;
+      text-shadow: 1px 1px 0 rgba(255,255,255,.6);
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    /* Classic bevel buttons */
+    .btn{
+      appearance:none;
+      border: 3px outset var(--borderLight);
+      background: linear-gradient(#ff4d4d, #a80000);
+      color:#fff;
+      padding: 12px 18px;
+      font-weight: 900;
+      letter-spacing:.2px;
+      cursor:pointer;
+      box-shadow: 3px 3px 0 rgba(0,0,0,.25);
+      text-transform: lowercase;
+      min-width: 120px;
+    }
+    .btn:active{
+      border: 3px inset var(--borderLight);
+      transform: translate(1px,1px);
+      box-shadow: 2px 2px 0 rgba(0,0,0,.25);
+    }
+
+    .btn.alt{
+      background: linear-gradient(#ffffff, #ffd6d6);
+      color:#2b0000;
+      text-transform: uppercase;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding: 10px 12px;
+      border-top: 4px groove #ff9a9a;
+      background: rgba(0,0,0,.25);
+      font-size: 11px;
+      color:#ffd6d6;
+    }
+
+    /* Blackout overlay */
+    .blackout{
+      position: fixed;
+      inset:0;
+      background:#000;
+      display:none;
+      z-index:9999;
+    }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10000; /* above everything */
+    }
+
+    /* Final Valentine screen */
+    .valentineZone{
+      position: relative;
+      border: 3px dashed rgba(59,0,0,.35);
+      background: rgba(255,255,255,.55);
+      padding: 14px;
+      min-height: 190px;
+    }
+
+    .valentineTitle{
+      margin: 0 0 14px;
+      text-align:center;
+      font-size: 28px;
+      font-weight: 1000;
+      color:#3b0000;
+      text-shadow: 1px 1px 0 rgba(255,255,255,.7);
+    }
+
+    .yesBtn{
+      background: linear-gradient(#ff2e2e, #7a0000);
+      text-transform: uppercase;
+    }
+
+    .noBtn{
+      position:absolute;
+      left: 58%;
+      top: 58%;
+      background: linear-gradient(#ffffff, #ffd6d6);
+      color:#2b0000;
+      text-transform: uppercase;
+    }
+
+    /* Slight “web 1.0” separator bar */
+    .hr{
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,.25) 0,
+        rgba(255,255,255,.25) 8px,
+        rgba(0,0,0,.15) 8px,
+        rgba(0,0,0,.15) 16px
+      );
+      border-top: 2px inset rgba(255,255,255,.25);
+      border-bottom: 2px inset rgba(255,255,255,.25);
+    }
+
+    .srOnly{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blackout" id="blackout" aria-hidden="true"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="page">
+    <div class="site">
+      <div class="topbar">
+        <div class="tag">ashley site</div>
+        <div class="marqueeBox" aria-label="marquee">
+          <span class="marqueeText">HAHA! you thought it was a minecraft thing! get tricked!
+</span>
+        </div>
+        <div class="status" id="statusBadge">online</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="table">
+        <aside class="side">
+          <h3>sidebar</h3>
+
+          <div class="box">
+            <div><strong>visitor count:</strong> <span class="counter" id="counter">000104</span></div>
+            <div style="margin-top:6px;"><strong>you're:</strong> blue</div>
+            <div><strong>move:</strong> aside please :(</div>
+            <div><strong>fork:</strong> on the floor</div>
+
+          </div>
+
+          <div class="box">
+            <div><strong>this page contains buttons</strong></div>
+
+          </div>
+
+          <div class="box" style="opacity:.9;">
+            <div><strong>do not refresh mid-sequence.</strong></div>
+
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="headline" id="titleText">message</div>
+          <div class="sub" id="subText">click next to continue.</div>
+
+          <div class="panel" id="panel">
+            <p class="message" id="message">hello ashley...</p>
+
+            <div class="controls" id="controls">
+              <button class="btn" id="primaryBtn">next</button>
+            </div>
+
+            <div class="srOnly" aria-live="polite" id="liveRegion"></div>
+          </div>
+        </main>
+      </div>
+
+      <div class="footer">
+        <div>copyright © 2004 definitely real</div>
+        <div>it was a minecraft thing but it took too long :(</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fake visitor counter bump
+    (function bumpCounter(){
+      const el = document.getElementById('counter');
+      let n = parseInt(el.textContent, 10);
+      n += Math.floor(Math.random()*3) + 1;
+      el.textContent = String(n).padStart(6, "0");
+    })();
+
+    // -------------------------
+    // Confetti Effect (no libs)
+    // -------------------------
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+
+    let confettiPieces = [];
+    let confettiRunning = false;
+    let confettiRAF = null;
+
+    function resizeConfetti(){
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+      confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+      confettiCanvas.style.width = window.innerWidth + "px";
+      confettiCanvas.style.height = window.innerHeight + "px";
+      confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function makeConfettiBurst(count = 200){
+      confettiPieces = [];
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      for(let i=0;i<count;i++){
+        confettiPieces.push({
+          x: rand(0, w),
+          y: rand(-h * 0.25, -20),
+          w: rand(6, 12),
+          h: rand(8, 16),
+          vx: rand(-2.2, 2.2),
+          vy: rand(2.8, 7.2),
+          rot: rand(0, Math.PI * 2),
+          vr: rand(-0.18, 0.18),
+          // Mostly red palette; occasional random color for pop
+          color: (Math.random() < 0.8)
+            ? `hsl(${rand(350, 10)}, ${rand(80, 100)}%, ${rand(45, 62)}%)`
+            : `hsl(${rand(0, 360)}, ${rand(75, 100)}%, ${rand(50, 70)}%)`,
+          alpha: 1
+        });
+      }
+    }
+
+    function drawConfetti(){
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      confettiCtx.clearRect(0, 0, w, h);
+
+      const wind = Math.sin(Date.now() / 520) * 0.65;
+
+      for(const p of confettiPieces){
+        p.x += p.vx + wind;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        if(p.y > h * 0.7) p.alpha -= 0.012;
+        if(p.alpha < 0) p.alpha = 0;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = p.alpha;
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+
+        // little highlight for “paper” look
+        confettiCtx.globalAlpha = Math.max(0, p.alpha - 0.25);
+        confettiCtx.fillStyle = "rgba(255,255,255,0.35)";
+        confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, 2);
+
+        confettiCtx.restore();
+      }
+
+      confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < h + 50);
+
+      if(confettiRunning){
+        confettiRAF = requestAnimationFrame(drawConfetti);
+      }
+    }
+
+    function startConfetti(durationMs = 3500){
+      confettiRunning = true;
+      makeConfettiBurst(220);
+      if(confettiRAF) cancelAnimationFrame(confettiRAF);
+      drawConfetti();
+
+      setTimeout(() => {
+        stopConfetti();
+      }, durationMs);
+    }
+
+    function stopConfetti(){
+      confettiRunning = false;
+      if(confettiRAF) cancelAnimationFrame(confettiRAF);
+      confettiRAF = null;
+      confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      confettiPieces = [];
+    }
+
+    const steps = [
+      { msg: 'hello ashley...', sub: 'click next to continue.', btn: { text: 'next' } },
+      { msg: 'i have a question for you', sub: 'this is important.', btn: { text: 'yes?' } },
+      { msg: 'are you sure you want me to ask?', sub: 'mouse house', btn: { text: 'yes' } },
+      { msg: 'nevermind', sub: 'forget it.', btn: { text: 'what?' } },
+      { blackout: true },
+      { msg: 'fine', sub: 'you asked for it.', btn: { text: 'hurry up!' } },
+      { final: true }
+    ];
+
+    let idx = 0;
+
+    const titleText = document.getElementById('titleText');
+    const subText = document.getElementById('subText');
+    const messageEl = document.getElementById('message');
+    const controls = document.getElementById('controls');
+    const blackout = document.getElementById('blackout');
+    const statusBadge = document.getElementById('statusBadge');
+    const liveRegion = document.getElementById('liveRegion');
+
+    function setLive(text){
+      liveRegion.textContent = text;
+    }
+
+    function renderStep(){
+      const step = steps[idx];
+      controls.innerHTML = "";
+
+      if (step && step.blackout){
+        blackout.style.display = "block";
+        statusBadge.textContent = "offline";
+        setLive("screen blackout");
+
+        setTimeout(() => {
+          blackout.style.display = "none";
+          statusBadge.textContent = "online";
+          idx++;
+          renderStep();
+        }, 3000);
+
+        return;
+      }
+
+      if (step && step.final){
+        titleText.textContent = "question";
+        subText.textContent = "do NOT press no!.";
+
+        // Replace the message element with the valentine zone
+        const zone = document.createElement("div");
+        zone.className = "valentineZone";
+
+        const h = document.createElement("div");
+        h.className = "valentineTitle";
+        h.textContent = "will you be my valentine?";
+        zone.appendChild(h);
+
+        const yes = document.createElement("button");
+        yes.className = "btn yesBtn";
+        yes.textContent = "yes";
+
+        yes.addEventListener("click", () => {
+          titleText.textContent = "oh yeah";
+          subText.textContent = "winner winner chicken dinner";
+
+          zone.innerHTML = `
+            <div class="valentineTitle">oh yeah! oh yeah!</div>
+            <div style="display:flex; justify-content:center; margin-top:10px;">
+              <img 
+                src="https://media1.giphy.com/media/l3vRlT2k2L35Cnn5C/giphy.gif"
+                style="width:260px; border:4px outset white; box-shadow:4px 4px 0 rgba(0,0,0,.25);"
+                alt="celebration gif"
+              />
+            </div>
+          `;
+
+          startConfetti(3500);
+          setLive("yes clicked");
+        });
+
+        const no = document.createElement("button");
+        no.className = "btn noBtn";
+        no.textContent = "no";
+
+        zone.appendChild(yes);
+        zone.appendChild(no);
+
+        // Swap in zone
+        messageEl.replaceWith(zone);
+
+        // Dodge logic
+        const padding = 12;
+
+        function moveNoButton(){
+          const rect = zone.getBoundingClientRect();
+          const btnRect = no.getBoundingClientRect();
+
+          const maxX = rect.width - btnRect.width - padding;
+          const maxY = rect.height - btnRect.height - padding;
+
+          const x = padding + Math.random() * Math.max(0, maxX - padding);
+          const y = 56 + Math.random() * Math.max(0, maxY - 56);
+
+          no.style.left = x + "px";
+          no.style.top = y + "px";
+        }
+
+        no.addEventListener("mouseenter", () => {
+          moveNoButton();
+          setLive("no button moved");
+        });
+
+        zone.addEventListener("mousemove", (e) => {
+          const nb = no.getBoundingClientRect();
+          const mx = e.clientX;
+          const my = e.clientY;
+          const cx = nb.left + nb.width/2;
+          const cy = nb.top + nb.height/2;
+          const dist = Math.hypot(mx - cx, my - cy);
+          if (dist < 95) moveNoButton();
+        });
+
+        // Start position
+        moveNoButton();
+        return;
+      }
+
+      // Normal steps
+      titleText.textContent = "Ashley's Website";
+      subText.textContent = step.sub || "";
+      messageEl.textContent = step.msg || "";
+      setLive(step.msg || "");
+
+      const btn = document.createElement("button");
+      btn.className = "btn";
+      btn.textContent = (step.btn && step.btn.text) ? step.btn.text : "next";
+      btn.addEventListener("click", () => {
+        idx++;
+        renderStep();
+      });
+
+      controls.appendChild(btn);
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
+1
